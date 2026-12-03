@@ -1,0 +1,224 @@
+.auth-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: var(--bg);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 400px;
+  background: #ffffff;
+  padding: 28px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-lg);
+}
+
+.auth-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin-bottom: 8px;
+  text-decoration: none;
+}
+.auth-logo:hover { text-decoration: none; }
+.auth-logo .dash-logo-pin {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.auth-card h2 {
+  text-align: center;
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.form-group { margin-bottom: 14px; }
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="password"],
+.form-group input[type="tel"] {
+  width: 100%;
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+  background: #ffffff;
+  color: var(--text);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px rgba(17, 19, 21, 0.08);
+}
+
+.role-options { display: flex; gap: 8px; }
+.role-option {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 0.9rem;
+  background: #ffffff;
+  transition: 0.15s ease;
+}
+.role-option:has(input:checked) {
+  border-color: var(--ink);
+  background: var(--surface-soft);
+  font-weight: 500;
+}
+
+.form-error { color: var(--danger); font-size: 0.82rem; margin-top: 4px; }
+.form-message {
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  border-radius: var(--radius);
+  background: #fff8c5;
+  color: #574300;
+  border: 1px solid #d4a72c;
+  font-size: 0.88rem;
+}
+
+/* Obsidian pill submit button */
+.auth-submit {
+  width: 100%;
+  padding: 11px 18px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--btn-shadow);
+  transition: background 0.15s ease;
+}
+.auth-submit:hover { background: var(--ink-hover); }
+.auth-submit:disabled { opacity: 0.65; cursor: not-allowed; }
+
+.auth-switch {
+  text-align: center;
+  margin-top: 16px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+.auth-switch a {
+  color: #16a34a;
+  font-weight: 600;
+  transition: color 0.15s ease;
+}
+.auth-switch a:hover {
+  color: #15803d;
+  text-decoration: underline;
+}
+
+/* Password input with toggle button */
+.password-wrap { position: relative; }
+.eye-button {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.eye-button:hover { color: var(--text); }
+.password-wrap input {
+  width: 100%;
+  padding: 7px 38px 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+  background: #ffffff;
+}
+.password-wrap input:focus {
+  outline: none;
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px rgba(17, 19, 21, 0.08);
+}
+
+/* ── Mobile Form Ergonomics (Centered, Touch targets & iOS zoom prevention) ── */
+@media (max-width: 600px) {
+  .auth-page {
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .auth-card {
+    margin: auto 0;
+    padding: 24px 20px;
+    border-radius: 12px;
+    max-width: 100%;
+  }
+  .auth-card h2 {
+    font-size: 1.3rem;
+    margin-bottom: 16px;
+  }
+  /* font-size: 16px prevents iOS Safari from automatically zooming in */
+  .form-group input[type="text"],
+  .form-group input[type="email"],
+  .form-group input[type="password"],
+  .form-group input[type="tel"],
+  .password-wrap input {
+    font-size: 16px !important;
+    padding: 10px 12px;
+    min-height: 44px;
+  }
+  .role-option {
+    padding: 12px;
+    min-height: 46px;
+  }
+  .auth-submit {
+    min-height: 46px;
+    font-size: 1rem;
+    padding: 12px 16px;
+  }
+  .eye-button {
+    width: 40px;
+    height: 40px;
+    right: 4px;
+  }
+  .password-wrap input {
+    padding-right: 44px;
+  }
+}

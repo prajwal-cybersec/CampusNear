@@ -1,0 +1,173 @@
+/* ── Splash Screen (Native App / PWA Feel) ── */
+.splash-container {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+  user-select: none;
+  transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1), transform 0.3s ease;
+}
+
+.splash-fade-out {
+  opacity: 0;
+  transform: scale(1.03);
+  pointer-events: none;
+}
+
+.splash-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+}
+
+/* ── Animated Icon & Sonar Rings ── */
+.splash-icon-wrapper {
+  position: relative;
+  width: 110px;
+  height: 110px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.splash-logo-circle {
+  width: 80px;
+  height: 80px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  animation: logoBounce 2s ease-in-out infinite;
+}
+
+.splash-app-icon {
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  object-fit: cover;
+  box-shadow: 0 10px 28px rgba(17, 19, 21, 0.22);
+}
+
+.splash-sonar-ring {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  border-radius: 22px;
+  border: 2px solid rgba(17, 19, 21, 0.18);
+  z-index: 1;
+}
+
+.ring-1 {
+  animation: sonarPulse 1.8s cubic-bezier(0.2, 0.8, 0.4, 1) infinite;
+}
+
+.ring-2 {
+  animation: sonarPulse 1.8s cubic-bezier(0.2, 0.8, 0.4, 1) infinite 0.6s;
+}
+
+/* ── Typography ── */
+.splash-title {
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: #1f2328;
+  letter-spacing: -0.5px;
+  margin: 0 0 6px 0;
+  animation: textSlideUp 0.6s ease-out;
+}
+
+.splash-subtitle {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #656d76;
+  margin: 0 0 28px 0;
+  animation: textSlideUp 0.8s ease-out;
+}
+
+/* ── Subtle Dots Loader ── */
+.splash-loader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.splash-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ink, #111315);
+  animation: dotPulse 1.2s ease-in-out infinite;
+}
+
+.dot-1 {
+  animation-delay: 0s;
+}
+
+.dot-2 {
+  animation-delay: 0.2s;
+}
+
+.dot-3 {
+  animation-delay: 0.4s;
+}
+
+.splash-status {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #8c959f;
+  margin: 0;
+}
+
+/* ── Keyframes ── */
+@keyframes sonarPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+@keyframes logoBounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes dotPulse {
+  0%, 80%, 100% {
+    transform: scale(0.7);
+    opacity: 0.35;
+  }
+  40% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+}
+
+@keyframes textSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -1,0 +1,522 @@
+.dash {
+  display: flex;
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+/* ── Desktop Sidebar ── */
+.sidebar {
+  width: 244px;
+  flex-shrink: 0;
+  background: #ffffff;
+  border-right: 1px solid var(--border);
+  padding: 22px 16px;
+}
+
+.sidebar-header {
+  margin-bottom: 24px;
+  padding: 0 6px;
+}
+
+.dash-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  text-decoration: none;
+}
+.dash-logo:hover { text-decoration: none; }
+
+/* ── 360 Degree Rotating Location Pin Symbol ── */
+@keyframes pinSpin360 {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.dash-logo-pin {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+}
+
+.dash-logo-pin svg {
+  display: block;
+  transform-origin: center center;
+  animation: pinSpin360 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s 1;
+}
+
+.dash-logo:hover .dash-logo-pin svg,
+.dash-logo-pin:hover svg,
+.mobile-brand:hover .dash-logo-pin svg {
+  animation: pinSpin360 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.dash-logo:active .dash-logo-pin svg,
+.mobile-brand:active .dash-logo-pin svg {
+  animation: pinSpin360 0.5s ease;
+}
+
+.side-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.side-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.side-item:hover {
+  background: var(--surface-soft);
+  color: var(--text);
+}
+
+.side-item.active {
+  background: var(--ink);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* ── Main Shell ── */
+.dash-main {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  background: #ffffff;
+  overflow-x: hidden;
+}
+
+/* ── 3D Campus Hero Atmospheric Background ── */
+.hero-campus-corner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 290px;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  perspective: 1200px;
+}
+
+.hero-campus-3d-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.hero-campus-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 10%;
+  display: block;
+}
+
+.hero-campus-depth-vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0) 64%,
+    rgba(255, 255, 255, 0.55) 82%,
+    rgba(255, 255, 255, 0.96) 94%,
+    #ffffff 100%
+  );
+  pointer-events: none;
+}
+
+.hero-campus-depth-glow {
+  display: none;
+}
+
+.topbar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 8px 16px;
+  background: transparent;
+}
+
+.mobile-brand {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  text-decoration: none;
+}
+.mobile-brand:hover { text-decoration: none; }
+.mobile-brand-on-hero {
+  color: #111315;
+  text-shadow: 0 1px 4px rgba(255, 255, 255, 0.85);
+}
+
+.role-badge {
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-soft);
+  color: var(--text);
+  border: 1px solid var(--border);
+  font-weight: 500;
+  font-size: 0.8rem;
+}
+
+.role-badge-on-hero {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(6px);
+  border-color: rgba(255, 255, 255, 0.7);
+}
+
+.dash-content {
+  position: relative;
+  z-index: 1;
+  padding: 4px 28px 36px;
+  max-width: 1120px;
+}
+
+.dash-content h1 {
+  font-size: 1.65rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+  letter-spacing: -0.025em;
+  color: var(--text);
+}
+
+.dash-subtitle {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  margin-bottom: 18px;
+}
+
+/* ── Modern Stat Cards (Obsidian Primary + Crisp White Secondary) ── */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #ffffff;
+  padding: 16px 18px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.stat-card.stat-card-dark {
+  background: #ffffff;
+  border-color: var(--border);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+.stat-icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: var(--surface-soft);
+  color: var(--ink);
+}
+
+.stat-card-dark .stat-icon-box {
+  background: var(--surface-soft);
+  color: var(--ink);
+}
+
+.stat-card:not(.stat-card-dark) .stat-icon-box {
+  background: var(--surface-soft);
+  color: var(--ink);
+}
+
+.stat-card-body {
+  min-width: 0;
+}
+
+.stat-card h2 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: inherit;
+  margin: 0;
+}
+
+.stat-card p {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stat-card-dark p {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.panel {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+.panel h3 { margin-bottom: 6px; font-size: 1.08rem; font-weight: 600; }
+.panel p { color: var(--text-muted); font-size: 0.9rem; }
+
+/* ── Status Badges ── */
+.badge {
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.76rem;
+  font-weight: 600;
+  display: inline-block;
+}
+.badge-approved { background: #ecfdf3; color: #14532d; border: 1px solid #bbf7d0; }
+.badge-pending { background: #fefce8; color: #854d0e; border: 1px solid #fde047; }
+.badge-rejected { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+.badge-suspended { background: #f4f5f7; color: #4b5563; border: 1px solid #e5e7eb; }
+.badge-archived { background: #f4f5f7; color: #6b7280; border: 1px solid #e5e7eb; }
+.badge-neutral { background: #f4f5f7; color: #374151; border: 1px solid #e5e7eb; }
+
+/* ── Mobile Bottom App Bar ── */
+.mobile-bottom-nav {
+  display: none;
+}
+
+/* ── Mobile Layout (Matches Clean White Native App Mockup) ── */
+@media (max-width: 800px) {
+  .dash {
+    flex-direction: column;
+    background: #ffffff;
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .topbar {
+    justify-content: flex-end;
+    padding: 6px 12px 2px;
+  }
+
+  .mobile-brand {
+    display: inline-flex;
+    margin-top: -2px;
+  }
+
+  /* ── Phone (Mobile) Native App Entry Animation ── */
+  @keyframes phoneAppSlideIn {
+    0% {
+      opacity: 0;
+      transform: translateY(22px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes phoneStaggerItem {
+    0% {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .hero-campus-corner {
+    height: 255px;
+    left: 0;
+    right: 0;
+    width: auto;
+    border-radius: 0;
+    box-shadow: none;
+    border: none;
+  }
+  .hero-campus-corner .hero-campus-photo {
+    object-position: center 8%;
+    filter: none;
+  }
+  .hero-campus-depth-vignette {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0) 68%,
+      rgba(255, 255, 255, 0.58) 84%,
+      rgba(255, 255, 255, 0.96) 94%,
+      #ffffff 100%
+    );
+  }
+  .hero-campus-depth-glow {
+    display: none;
+  }
+
+  .dash-content {
+    padding: 6px 16px calc(86px + env(safe-area-inset-bottom));
+    animation: phoneAppSlideIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .dash-content h1,
+  .dash-subtitle {
+    animation: phoneStaggerItem 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.06s both;
+  }
+
+  .stat-grid {
+    animation: phoneStaggerItem 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+  }
+
+  .dash-content h1 {
+    font-size: 1.45rem;
+    margin-bottom: 2px;
+  }
+
+  .dash-subtitle {
+    font-size: 0.86rem;
+    margin-bottom: 14px;
+  }
+
+  .stat-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .stat-grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .stat-card {
+    padding: 12px;
+    gap: 10px;
+    border-radius: 14px;
+  }
+
+  .stat-grid-3 .stat-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 10px;
+  }
+
+  .stat-icon-box {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+  }
+
+  .stat-grid-3 .stat-icon-box {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+  }
+
+  .stat-card h2 {
+    font-size: 1.35rem;
+  }
+
+  .stat-card p {
+    font-size: 0.74rem;
+  }
+
+  .mobile-bottom-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1000;
+    height: calc(64px + env(safe-area-inset-bottom));
+    padding: 6px 8px env(safe-area-inset-bottom);
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -4px 16px rgba(17, 19, 21, 0.04);
+  }
+
+  .mobile-bottom-nav-dense {
+    justify-content: space-between;
+    overflow-x: auto;
+    gap: 2px;
+    scrollbar-width: none;
+  }
+  .mobile-bottom-nav-dense::-webkit-scrollbar {
+    display: none;
+  }
+
+  .bottom-nav-item {
+    flex: 1;
+    min-width: 56px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 6px 4px;
+    border: none;
+    background: transparent;
+    color: #9ca3af;
+    font-size: 0.72rem;
+    font-weight: 500;
+    cursor: pointer;
+    border-radius: 10px;
+    transition: color 0.15s ease;
+  }
+
+  .bottom-nav-item.active {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .bottom-nav-item.active svg {
+    animation: pinSpin360 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+}

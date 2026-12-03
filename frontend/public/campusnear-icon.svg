@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgObsidian" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1f2328"/>
+      <stop offset="100%" stop-color="#111315"/>
+    </linearGradient>
+    <radialGradient id="glassSheen" cx="35%" cy="20%" r="70%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="iconDrop" x="-20%" y="-10%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <!-- Obsidian Background with subtle sheen -->
+  <rect width="512" height="512" rx="112" fill="url(#bgObsidian)"/>
+  <rect width="512" height="512" rx="112" fill="url(#glassSheen)"/>
+
+  <!-- Retro Cartographic Pin with Navigation Star in Crisp White -->
+  <g filter="url(#iconDrop)">
+    <!-- White Teardrop -->
+    <path d="M256 90 C182 90 126 146 126 224 C126 304 238 396 256 414 C274 396 386 304 386 224 C386 146 330 90 256 90 Z" fill="#ffffff"/>
+    
+    <!-- Obsidian 4-Point Compass Navigation Star -->
+    <polygon points="256 160 274 224 256 288 238 224" fill="#111315"/>
+    <polygon points="192 224 256 242 320 224 256 206" fill="#111315"/>
+    
+    <!-- Fine Navigation Crosshair Lines -->
+    <line x1="256" y1="150" x2="256" y2="298" stroke="#111315" stroke-width="3" stroke-linecap="round"/>
+    <line x1="182" y1="224" x2="330" y2="224" stroke="#111315" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Center White Dot -->
+    <circle cx="256" cy="224" r="8" fill="#ffffff"/>
+  </g>
+</svg>
