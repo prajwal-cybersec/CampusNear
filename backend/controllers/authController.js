@@ -18,8 +18,7 @@ const REG_VERIFIED_COOKIE_MS = 15 * 60 * 1000; // 15 minutes to finish setting p
 const RESEND_COOLDOWN_MS = 60 * 1000; // 60 seconds
 const MAX_VERIFY_ATTEMPTS = 5;
 
-const GENERIC_REGISTER_MESSAGE =
-  'If this email can be registered, a 6-digit verification code has been sent.';
+const GENERIC_REGISTER_MESSAGE = 'Verification code is sent to your Gmail.';
 const GENERIC_VERIFY_ERROR = 'Invalid or expired verification code.';
 const TOO_MANY_ATTEMPTS_ERROR =
   'Too many failed attempts. Please request a new verification code.';

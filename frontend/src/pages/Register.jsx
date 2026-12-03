@@ -129,7 +129,7 @@ function Register() {
       setCooldown(60);
       setStep('verify');
       setInfoMessage(
-        data?.message || 'We sent a 6-digit verification code to your email. It expires in 10 minutes.'
+        data?.message || 'Verification code is sent to your Gmail.'
       );
     } catch (error) {
       if (error.response?.status === 429 && error.response?.data?.message?.includes('60 seconds')) {
@@ -264,10 +264,6 @@ function Register() {
         {/* STEP 1: Verify Gmail first */}
         {step === 'email' && (
           <form onSubmit={handleSendCode} noValidate>
-            <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', marginBottom: '14px', textAlign: 'center' }}>
-              Step 1 of 3: Verify your email before setting a password.
-            </p>
-
             <div className="form-group">
               <label htmlFor="email">Email</label>
               <input
@@ -285,36 +281,6 @@ function Register() {
 
             <button type="submit" className="auth-submit" disabled={submitting}>
               {submitting ? 'Sending code...' : 'Send verification code'}
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                const cleanEmail = email.trim().toLowerCase();
-                if (!/^\S+@\S+\.\S+$/.test(cleanEmail)) {
-                  setErrors({ email: 'Enter your email address first.' });
-                  return;
-                }
-                setErrors({});
-                setMessage('');
-                setEmail(cleanEmail);
-                savePendingStep('verify', cleanEmail, false);
-                setStep('verify');
-              }}
-              style={{
-                width: '100%',
-                marginTop: '10px',
-                padding: '9px 16px',
-                border: '1px solid var(--border)',
-                borderRadius: 'var(--radius-pill)',
-                background: 'var(--surface-soft)',
-                color: 'var(--text)',
-                fontSize: '0.86rem',
-                fontWeight: 500,
-                cursor: 'pointer',
-              }}
-            >
-              Already have a 6-digit code? Enter it
             </button>
           </form>
         )}
