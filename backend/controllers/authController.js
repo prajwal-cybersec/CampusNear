@@ -67,6 +67,8 @@ async function issuePreRegistrationOtp(cleanEmail) {
   try {
     await sendVerificationEmail(cleanEmail, code);
   } catch {
+    // Nothing was sent, so release the 60-second cooldown and allow an immediate retry
+    await PendingVerification.updateOne({ email: cleanEmail, lastSentAt: now }, { $set: { lastSentAt: null } });
     return {
       status: 502,
       body: { message: 'Unable to send verification email. Please try again later.' },
@@ -430,6 +432,8 @@ export async function resendCode(req, res, next) {
     try {
       await sendVerificationEmail(cleanEmail, code);
     } catch {
+      // Nothing was sent, so release the 60-second cooldown and allow an immediate retry
+      await User.updateOne({ _id: user._id, verificationLastSentAt: now }, { $set: { verificationLastSentAt: null } });
       return res.status(502).json({
         message: 'Unable to send verification email. Please try again later.',
       });

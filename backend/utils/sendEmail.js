@@ -1,19 +1,23 @@
+
 /**
  * Sends a plain-text verification email using the Brevo transactional HTTP API.
  * Uses Node's built-in fetch with a 10-second timeout.
- * Never logs or exposes the API key, verification code, or raw provider response.
+ * Logs why a send failed, but never logs the API key or verification code.
  */
 async function sendVerificationEmail(toEmail, code) {
-  const apiKey = process.env.BREVO_API_KEY;
-  const senderEmail = process.env.EMAIL_FROM;
-
+  const apiKey = process.env.BREVO_API_KEY?.trim();
+  const senderEmail = process.env.EMAIL_FROM?.trim();
+ 
   if (!apiKey || !senderEmail) {
+    console.error(
+      `[email] Not configured: BREVO_API_KEY ${apiKey ? 'set' : 'MISSING'}, EMAIL_FROM ${senderEmail ? 'set' : 'MISSING'}`
+    );
     throw new Error('Unable to send verification email.');
   }
-
+ 
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), 10000);
-
+ 
   try {
     const response = await fetch('https://api.brevo.com/v3/smtp/email', {
       method: 'POST',
@@ -36,16 +40,27 @@ async function sendVerificationEmail(toEmail, code) {
       }),
       signal: controller.signal,
     });
-
+ 
+    const data = await response.json().catch(() => ({}));
+ 
     if (!response.ok) {
+      console.error(
+        `[email] Brevo rejected the request: HTTP ${response.status} ${data.code || ''} - ${data.message || 'no details'}`
+      );
       throw new Error('Unable to send verification email.');
     }
-  } catch {
-    // Always throw a generic error that never contains the API key or verification code
+ 
+    console.log(`[email] Brevo accepted the message. messageId=${data.messageId || 'unknown'}`);
+  } catch (error) {
+    // HTTP rejections are already logged above; this covers timeouts and network errors
+    if (error.message !== 'Unable to send verification email.') {
+      console.error(`[email] Request to Brevo failed: ${error.name} - ${error.message}`);
+    }
+    // The caller only ever receives a generic error
     throw new Error('Unable to send verification email.');
   } finally {
     clearTimeout(timeoutId);
   }
 }
-
+ 
 export default sendVerificationEmail;
