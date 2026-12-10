@@ -86,6 +86,9 @@ function Login() {
         </Link>
         <h2>Login</h2>
 
+        {location.state?.notice && !message && (
+          <div className="form-success">{location.state.notice}</div>
+        )}
         {message && <div className="form-message">{message}</div>}
 
         <form onSubmit={handleSubmit} noValidate>
@@ -112,6 +115,9 @@ function Login() {
               onChange={(e) => setPassword(e.target.value)}
             />
             {errors.password && <p className="form-error">{errors.password}</p>}
+            <p className="auth-forgot">
+              <Link to="/forgot-password">Forgot password?</Link>
+            </p>
           </div>
 
           <button type="submit" className="auth-submit" disabled={submitting}>

@@ -289,7 +289,7 @@ function Register() {
         {step === 'verify' && (
           <form onSubmit={handleVerifyCode} noValidate>
             <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', marginBottom: '12px', textAlign: 'center' }}>
-              Step 2 of 3: Enter the code sent to <strong>{email}</strong>
+              Enter the code sent to <strong>{email}</strong>
             </p>
 
             <div className="form-group">
@@ -364,7 +364,7 @@ function Register() {
         {step === 'complete' && (
           <form onSubmit={handleCompleteRegistration} noValidate>
             <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', marginBottom: '12px', textAlign: 'center' }}>
-              Step 3 of 3: Verified <strong>{email}</strong>
+              Verified <strong>{email}</strong>
             </p>
 
             <div className="form-group">

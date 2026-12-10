@@ -64,6 +64,13 @@ const userSchema = new mongoose.Schema(
       default: null,
       select: false,
     },
+    // Forgot-password OTP fields
+    resetCodeHash: { type: String, default: null, select: false },
+    resetCodeExpires: { type: Date, default: null, select: false },
+    resetAttempts: { type: Number, default: 0, select: false },
+    resetLastSentAt: { type: Date, default: null, select: false },
+    // Logins issued before this time are rejected
+    passwordChangedAt: { type: Date, default: null },
   },
   { timestamps: true } // adds createdAt and updatedAt automatically
 );
@@ -72,6 +79,11 @@ const userSchema = new mongoose.Schema(
 userSchema.set('toJSON', {
   transform(_doc, ret) {
     delete ret.passwordHash;
+    delete ret.resetCodeHash;
+    delete ret.resetCodeExpires;
+    delete ret.resetAttempts;
+    delete ret.resetLastSentAt;
+    delete ret.passwordChangedAt;
     delete ret.verificationCodeHash;
     delete ret.verificationExpires;
     delete ret.verificationAttempts;

@@ -20,6 +20,10 @@ export async function protect(req, res, next) {
     if (user.status !== 'active') {
       return res.status(403).json({ message: 'Your account is suspended.' });
     }
+    // A password reset signs out every login created before it
+    if (user.passwordChangedAt && decoded.iat < Math.floor(user.passwordChangedAt.getTime() / 1000)) {
+      return res.status(401).json({ message: 'Session expired. Please log in again.' });
+    }
 
     req.user = user; // later code can read who is logged in
     next();

@@ -12,6 +12,11 @@ import {
   logoutUser,
   getMe,
 } from '../controllers/authController.js';
+import {
+  forgotPassword,
+  verifyResetCode,
+  resetPassword,
+} from '../controllers/passwordResetController.js';
 import { protect } from '../middleware/authMiddleware.js';
 import { validate } from '../middleware/validate.js';
 
@@ -50,21 +55,14 @@ function createPerEmailLimiter(max, message) {
 // Strict rate limit: max 10 register/login attempts per 15 minutes per IP
 const authLimiter = createEmailIpLimiter(10, 'Too many attempts. Please try again in 15 minutes.');
 
-// Rate limits for email verification and resend endpoints (5 requests / 15 min per IP and per email)
-const startRegIpLimiter = createEmailIpLimiter(5, 'Too many verification code requests. Please try again in 15 minutes.');
-const startRegEmailLimiter = createPerEmailLimiter(5, 'Too many verification code requests for this email. Please try again in 15 minutes.');
-
+// Rate limits on code guessing (5 attempts / 15 min per IP and per email)
 const confirmRegIpLimiter = createEmailIpLimiter(5, 'Too many verification attempts. Please try again in 15 minutes.');
 const confirmRegEmailLimiter = createPerEmailLimiter(5, 'Too many verification attempts for this email. Please try again in 15 minutes.');
-
-const resendRegIpLimiter = createEmailIpLimiter(5, 'Too many resend requests. Please try again in 15 minutes.');
-const resendRegEmailLimiter = createPerEmailLimiter(5, 'Too many resend requests for this email. Please try again in 15 minutes.');
-
 const verifyIpLimiter = createEmailIpLimiter(5, 'Too many verification attempts. Please try again in 15 minutes.');
 const verifyEmailLimiter = createPerEmailLimiter(5, 'Too many verification attempts for this email. Please try again in 15 minutes.');
-
-const resendIpLimiter = createEmailIpLimiter(5, 'Too many resend requests. Please try again in 15 minutes.');
-const resendEmailLimiter = createPerEmailLimiter(5, 'Too many resend requests for this email. Please try again in 15 minutes.');
+const resetCodeIpLimiter = createEmailIpLimiter(5, 'Too many verification attempts. Please try again in 15 minutes.');
+const resetCodeEmailLimiter = createPerEmailLimiter(5, 'Too many verification attempts for this email. Please try again in 15 minutes.');
+const resetPasswordLimiter = createEmailIpLimiter(10, 'Too many attempts. Please try again in 15 minutes.');
 
 // Validation rules for user registration (completes after email verification)
 const registerValidation = [
@@ -152,15 +150,30 @@ const emailOnlyValidation = [
     .withMessage('Enter a valid email address.'),
 ];
 
+// Validation rules for setting a new password
+const resetPasswordValidation = [
+  ...emailOnlyValidation,
+  body('password')
+    .isString()
+    .withMessage('Password must be at least 8 characters.')
+    .isLength({ min: 8, max: 128 })
+    .withMessage('Password must be between 8 and 128 characters.'),
+];
+
 // Email-first registration routes
-router.post('/start-registration', startRegIpLimiter, startRegEmailLimiter, validate(emailOnlyValidation), startRegistration);
+router.post('/start-registration', validate(emailOnlyValidation), startRegistration);
 router.post('/confirm-registration-email', confirmRegIpLimiter, confirmRegEmailLimiter, validate(verifyEmailValidation), confirmRegistrationEmail);
-router.post('/resend-registration-code', resendRegIpLimiter, resendRegEmailLimiter, validate(emailOnlyValidation), resendRegistrationCode);
+router.post('/resend-registration-code', validate(emailOnlyValidation), resendRegistrationCode);
 router.post('/register', authLimiter, validate(registerValidation), registerUser);
 
 // Login-redirect verification routes (for existing unverified accounts)
 router.post('/verify-email', verifyIpLimiter, verifyEmailLimiter, validate(verifyEmailValidation), verifyEmail);
-router.post('/resend-code', resendIpLimiter, resendEmailLimiter, validate(emailOnlyValidation), resendCode);
+router.post('/resend-code', validate(emailOnlyValidation), resendCode);
+
+// Forgot-password routes
+router.post('/forgot-password', validate(emailOnlyValidation), forgotPassword);
+router.post('/verify-reset-code', resetCodeIpLimiter, resetCodeEmailLimiter, validate(verifyEmailValidation), verifyResetCode);
+router.post('/reset-password', resetPasswordLimiter, validate(resetPasswordValidation), resetPassword);
 
 router.post('/login', authLimiter, validate(loginValidation), loginUser);
 router.post('/logout', logoutUser);
