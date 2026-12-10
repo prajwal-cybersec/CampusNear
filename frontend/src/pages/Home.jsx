@@ -55,9 +55,6 @@ function Home() {
   const statusText = useMemo(() => {
     if (loading) return 'Checking credentials...';
     if (user) return `Welcome back, ${user.name}!`;
-    const pendingEmail = localStorage.getItem('campusnear_pending_email');
-    const pendingStep = localStorage.getItem('campusnear_pending_step');
-    if (pendingEmail && pendingStep) return 'Resuming email verification...';
     const hasRegistered = localStorage.getItem('campusnear_registered') === 'true';
     if (hasRegistered) return 'Please log in to continue';
     return 'Welcome! Setting up registration...';
@@ -70,31 +67,14 @@ function Home() {
       return;
     }
 
-    // 2. Resume pending email verification if the phone reloaded or restarted while checking Gmail
-    const pendingEmail = localStorage.getItem('campusnear_pending_email');
-    const pendingStep = localStorage.getItem('campusnear_pending_step');
-    const pendingMode = localStorage.getItem('campusnear_pending_mode');
-    if (pendingEmail && pendingStep) {
-      if (pendingMode === 'login') {
-        navigate(`/verify-email?email=${encodeURIComponent(pendingEmail)}`, { replace: true });
-        return;
-      }
-      if (pendingMode === 'register' && (pendingStep === 'verify' || pendingStep === 'complete')) {
-        navigate(`/register?step=${pendingStep}&email=${encodeURIComponent(pendingEmail)}`, {
-          replace: true,
-        });
-        return;
-      }
-    }
-
-    // 3. If user previously registered on this device -> login
+    // 2. If user previously registered on this device -> login
     const hasRegistered = localStorage.getItem('campusnear_registered') === 'true';
     if (hasRegistered) {
       navigate('/login', { replace: true });
       return;
     }
 
-    // 4. Brand new user -> register
+    // 3. Brand new user -> register
     navigate('/register', { replace: true });
   }
 

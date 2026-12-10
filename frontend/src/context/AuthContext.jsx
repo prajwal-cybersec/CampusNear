@@ -30,24 +30,6 @@ export function AuthProvider({ children }) {
     return res.data.user;
   }
 
-  // Step 1 of email-first registration: send 6-digit code to email
-  async function startRegistration(email) {
-    const res = await api.post('/auth/start-registration', { email });
-    return res.data;
-  }
-
-  // Step 2 of email-first registration: confirm 6-digit code (sets httpOnly reg_verified cookie)
-  async function confirmRegistrationEmail(email, code) {
-    const res = await api.post('/auth/confirm-registration-email', { email, code });
-    return res.data;
-  }
-
-  async function resendRegistrationCode(email) {
-    const res = await api.post('/auth/resend-registration-code', { email });
-    return res.data;
-  }
-
-  // Step 3 of email-first registration: create account & log in after email is verified
   async function register(data) {
     const res = await api.post('/auth/register', data);
     setUser(res.data.user);
@@ -55,21 +37,6 @@ export function AuthProvider({ children }) {
       localStorage.setItem('campusnear_registered', 'true');
     }
     return res.data.user;
-  }
-
-  // Completing verification for an existing unverified account logging in
-  async function verifyEmail(email, code) {
-    const res = await api.post('/auth/verify-email', { email, code });
-    setUser(res.data.user);
-    if (res.data.user) {
-      localStorage.setItem('campusnear_registered', 'true');
-    }
-    return res.data.user;
-  }
-
-  async function resendCode(email) {
-    const res = await api.post('/auth/resend-code', { email });
-    return res.data;
   }
 
   async function logout() {
@@ -83,12 +50,7 @@ export function AuthProvider({ children }) {
         user,
         loading,
         login,
-        startRegistration,
-        confirmRegistrationEmail,
-        resendRegistrationCode,
         register,
-        verifyEmail,
-        resendCode,
         logout,
       }}
     >

@@ -58,17 +58,6 @@ function Login() {
       const target = wantedPage && wantedPage.startsWith(roleFolder) ? wantedPage : home;
       navigate(target, { replace: true });
     } catch (error) {
-      if (error.response?.status === 403 && error.response?.data?.needsVerification) {
-        navigate('/verify-email', {
-          state: {
-            email: email.trim().toLowerCase(),
-            from: wantedPage,
-            fromLogin: true,
-            initialMessage: error.response?.data?.message || 'Please verify your email.',
-          },
-        });
-        return;
-      }
       setMessage(error.response?.data?.message || 'Could not reach the server.');
     } finally {
       setSubmitting(false);
